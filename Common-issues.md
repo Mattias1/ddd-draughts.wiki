@@ -1,6 +1,4 @@
 ## View not found and Access Denied
 
-If you run `sudo ./run-dev.sh` instead of without sudo (which you are supposed to do), then if you build with `dotnet build` it will fail, for some caching problem in `/tmp/SomethingSomethingNuGet`.
-You can clear that directory (`sudo rm -rf /tmp/SomethingSomethingNuGet/*`) and it will build just fine ... except if you run it it can't find any cshtml view and crashes.
-
-I don't know how to fix this yet...
+If you run `sudo ./run-dev.sh` instead of without sudo it might use `dotnet build` like commands with root privileges, which means running `dotnet build` will fail because it isn't allowed to access things in `/tmp/NuGetScratch`.
+You can fix it by removing the dotnet related temp directories `rm -rf /tmp/MSBuildTemp* && rm -rf /tmp/NuGetScratch/`. After that running `dotnet clean` and `dotnet run` should work again.
